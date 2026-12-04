@@ -1,0 +1,11 @@
+{
+  "title": "Quickstart",
+  "steps": [
+    "[Download the authoring pack](<packUrl>) for SDK <version>. It has the schema, the limits and these examples: <list>.",
+    "Copy one example folder. Its `thresho.site.json` is the manifest.",
+    "Install the types: `npm install -D @thresho/site-sdk@<version>`. In `tsconfig.json`, extend `@thresho/site-sdk/tsconfig.json`.",
+    "In your thresho workspace, open the Import panel and select Check without saving.",
+    "Fix each diagnostic. Each one links to its entry in these docs. Then check again.",
+    "Import the package, save the site settings, preview it, and submit it for review."
+  ]
+}
