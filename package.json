@@ -1,0 +1,28 @@
+{
+  "name": "thresho-docs",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.21.0",
+    "npm": "11.19.0"
+  },
+  "packageManager": "npm@11.19.0",
+  "scripts": {
+    "gen": "node scripts/gen.mjs",
+    "build": "npm run gen && npx --no-install astro build && node scripts/finish.mjs && node scripts/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "e2e": "./node_modules/.bin/playwright test"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.1",
+    "@thresho/site-sdk": "2.13.0",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "fflate": "0.8.3",
+    "marked": "15.0.12",
+    "pagefind": "1.6.0",
+    "wrangler": "4.163.0"
+  }
+}

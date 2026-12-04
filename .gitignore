@@ -1,0 +1,10 @@
+node_modules/
+.astro/
+.wrangler/
+dist/
+playwright-report/
+test-results/
+src/generated/
+src/content/docs/guides/quickstart.md
+src/content/docs/guides/authoring/
+src/content/docs/reference/
