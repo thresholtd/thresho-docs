@@ -82,6 +82,7 @@ export async function generate(root, options = {}) {
     { label: 'Guides', items: [
       sidebarEntry(copy.title, '/guides/quickstart/'),
       sidebarEntry('Templates and overlays', '/guides/templates-and-overlays/'),
+      sidebarEntry('Replicate an existing site with the Site SDK', '/guides/replicate-an-existing-site/'),
       { label: 'Authoring guide', items: authoring.map(({ title, slug }) =>
         sidebarEntry(slug ? title : 'Overview', '/guides/authoring/' + (slug ? slug + '/' : ''))) },
     ] },
