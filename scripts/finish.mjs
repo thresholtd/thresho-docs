@@ -16,9 +16,9 @@ export function copyPath(route) {
 
 export async function contentPages(root, sidebar) {
   const [guides, reference] = sidebar;
-  const authoring = guides.items[2];
+  const authoring = guides.items.find(item => item.label === 'Authoring guide');
   const sections = [
-    ['Guides', guides.items.slice(0, 2)],
+    ['Guides', guides.items.filter(item => item.slug)],
     ['Authoring guide', authoring.items],
     ['Reference', [...reference.items[0].items, ...reference.items.slice(1)]],
   ];

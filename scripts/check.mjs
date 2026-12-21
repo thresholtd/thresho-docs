@@ -6,7 +6,7 @@ import { assertHeaderBounds, elementsIn, headersFor, nodeText } from './html.mjs
 import { checkFileBounds, listFiles, readJson, readText, requireThat, sdkPath, site } from './io.mjs';
 import { elementRoute, readSdk } from './sdk.mjs';
 
-const docsFiles = ['index.md', 'guides/templates-and-overlays.md', '404.md'];
+const docsFiles = ['index.md', 'guides/templates-and-overlays.md', 'guides/replicate-an-existing-site.md', '404.md'];
 const docsRoot = 'src/content/docs';
 const diagnosticsPath = 'reference/diagnostics/index.html';
 
