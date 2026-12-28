@@ -7,8 +7,8 @@ hero:
     - text: Start the Quickstart
       link: /guides/quickstart/
       variant: primary
-    - text: Follow a how-to
-      link: /guides/how-to/build-a-product-page/
+    - text: See the designs
+      link: /guides/how-to/give-a-page-a-new-look/
       variant: secondary
 ---
 
@@ -16,12 +16,15 @@ A site package is a manifest and source files that thresho compiles into a websi
 
 ## Learn by building
 
-- ![A shop page with products in a grid](/images/shop-grid.webp)
-  [Build a shop page](/guides/how-to/build-a-shop-page/)\
-  Design one card and repeat it for every product.
+- ![A product page with the photo in an arch and a thin serif headline](/images/look-atelier.webp)
+  [Give a page a new look](/guides/how-to/give-a-page-a-new-look/)\
+  Three designs for one page, with all the CSS to copy.
 - ![A product page with a photo, a price and choices](/images/product-buy.webp)
   [Build a product page](/guides/how-to/build-a-product-page/)\
   Photo, price, choices and a button that sells.
+- ![A shop page with products in a grid](/images/shop-grid.webp)
+  [Build a shop page](/guides/how-to/build-a-shop-page/)\
+  Design one card and repeat it for every product.
 - ![A home page with a large headline](/images/home-rain-ready.webp)
   [Change words and photos](/guides/how-to/change-words-and-photos/)\
   Give a page a new message without touching the layout.

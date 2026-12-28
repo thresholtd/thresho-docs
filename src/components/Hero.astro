@@ -3,14 +3,24 @@ import symbol from './symbol.svg?raw';
 
 const { data } = Astro.locals.starlightRoute.entry;
 const { tagline, actions = [] } = data.hero ?? {};
+const looks = [
+  { id: 'classic', name: 'Plain', alt: 'A product page with a white background, a plain bold headline and dark round buttons' },
+  { id: 'night', name: 'Loud', alt: 'The same product page in black and lime, with a huge headline that runs over a large photo' },
+  { id: 'atelier', name: 'Quiet', alt: 'The same product page in soft green, with the photo in an arch and a thin serif headline' },
+];
 const parts = [
-  { id: 'image', name: 'Product.GalleryImage', note: 'The photo comes from the store.', box: [1.25, 23.9, 55.4, 76.1] },
-  { id: 'name', name: 'Product.Name', note: 'The name of the product on this page.', box: [58.6, 23, 40.2, 6.8] },
-  { id: 'price', name: 'Product.Price', note: 'Always the current price.', box: [58.6, 29.8, 7.2, 4] },
-  { id: 'options', name: 'Product.Options', note: 'One button for each color and size.', box: [58.6, 35, 40.2, 26.7] },
-  { id: 'stock', name: 'Product.Availability', note: 'Changes with the chosen color and size.', box: [58.6, 62.7, 5.8, 3.2] },
-  { id: 'add', name: 'Product.QuickAdd', note: 'Adds the choice to the cart.', box: [59.8, 66.2, 12.4, 5.6] },
-  { id: 'description', name: 'Product.Description', note: 'The text the store owner wrote.', box: [58.6, 73.8, 40.2, 5.6] },
+  { id: 'image', name: 'Product.GalleryImage', note: 'The photo comes from the store.',
+    boxes: { classic: [16, 110, 709, 690], night: [435, 34, 845, 760], atelier: [72, 94, 532, 660] } },
+  { id: 'name', name: 'Product.Name', note: 'The name of the product on this page.',
+    boxes: { classic: [757, 110, 340, 38], night: [24, 112, 445, 353], atelier: [724, 137, 436, 163] } },
+  { id: 'price', name: 'Product.Price', note: 'Always the current price.',
+    boxes: { classic: [757, 161, 72, 24], night: [24, 475, 117, 38], atelier: [902, 312, 80, 26] } },
+  { id: 'options', name: 'Product.Options', note: 'One button for each color and size.',
+    boxes: { classic: [757, 201, 440, 188], night: [24, 521, 350, 158], atelier: [684, 355, 516, 175] } },
+  { id: 'add', name: 'Product.QuickAdd', note: 'Adds the choice to the cart.',
+    boxes: { classic: [757, 429, 143, 40], night: [24, 714, 350, 48], atelier: [846, 571, 191, 50] } },
+  { id: 'description', name: 'Product.Description', note: 'The text the store owner wrote.',
+    boxes: { classic: [757, 493, 507, 38], night: [1048, 116, 210, 90], atelier: [792, 651, 300, 61] } },
 ];
 const lines = [
   ['export default function Detail() {'],
@@ -22,7 +32,7 @@ const lines = [
   ['        <Product.Price />', 'price'],
   ['        <Product.PurchaseTerms />'],
   ['        <Product.Options />', 'options'],
-  ['        <Product.Availability />', 'stock'],
+  ['        <Product.Availability />'],
   ['        <Product.QuickAdd />', 'add'],
   ['        <Product.Description />', 'description'],
   ['      </section>'],
@@ -30,40 +40,51 @@ const lines = [
   ['  </Shell>;'],
   ['}'],
 ];
-const first = 'price';
+const firstLook = looks[0].id;
+const firstPart = 'price';
+const place = ([x, y, w, h]) => `left:${x / 12.8}%;top:${y / 8}%;width:${w / 12.8}%;height:${h / 8}%`;
 ---
 
 <div class="docs-hero">
   <div class="docs-hero__art" set:html={symbol} />
+  <h1 id="_top" data-page-title>{data.title}</h1>
   <div class="docs-hero__copy">
-    <h1 id="_top" data-page-title>{data.title}</h1>
-    <div>
-      {tagline && <p>{tagline}</p>}
-      <div class="docs-hero__actions">
-        {actions.map(({ text, link, variant }) => <a href={link} data-variant={variant}>{text}</a>)}
-      </div>
+    {tagline && <p>{tagline}</p>}
+    <div class="docs-hero__actions">
+      {actions.map(({ text, link, variant }) => <a href={link} data-variant={variant}>{text}</a>)}
     </div>
   </div>
-  <docs-xray class="xray" data-pagefind-ignore>
+  <docs-xray class="xray" data-look={firstLook} data-pagefind-ignore>
+    <div class="xray__bar">
+      <p id="xray-label">Same page code. Pick a design.</p>
+      <div role="group" aria-labelledby="xray-label">
+        {looks.map(({ id, name }) => (
+          <button type="button" data-pick={id} aria-pressed={id === firstLook ? 'true' : 'false'}><i aria-hidden="true" />{name}</button>
+        ))}
+      </div>
+    </div>
     <div class="xray__page">
-      <img src="/images/product-page.webp" width="1600" height="1000" fetchpriority="high"
-        alt="A thresho product page: a waxed field jacket with its price, colors, sizes, stock and a Quick Add button" />
-      {parts.map(({ id, name, box: [x, y, w, h] }) => (
-        <button type="button" data-part={id} aria-pressed={id === first ? 'true' : 'false'} aria-label={'Show the code for ' + name}
-          style={`left:${x}%;top:${y}%;width:${w}%;height:${h}%`} />
+      {looks.map(({ id, alt }) => (
+        <img data-look-image={id} src={`/images/look-${id}.webp`} width="1600" height="1000" alt={alt}
+          fetchpriority={id === firstLook ? 'high' : 'low'} aria-hidden={id === firstLook ? undefined : 'true'}
+          class:list={{ 'is-on': id === firstLook }} />
+      ))}
+      {parts.map(({ id, name, boxes }) => (
+        <button type="button" data-part={id} aria-pressed={id === firstPart ? 'true' : 'false'} aria-label={'Show the code for ' + name}
+          style={place(boxes[firstLook])}
+          data-places={JSON.stringify(Object.fromEntries(Object.entries(boxes).map(([look, box]) => [look, place(box)])))} />
       ))}
     </div>
     <div class="xray__code">
       <p class="xray__file">src/pages/Detail.tsx</p>
       <pre tabindex="0" aria-label="Simplified source of the product page"><code>{lines.map(([text, part]) => (
-        <span data-part={part} class:list={['xray__line', { 'is-on': part === first }]}>{text + '\n'}</span>
+        <span data-part={part} class:list={['xray__line', { 'is-on': part === firstPart }]}>{text + '\n'}</span>
       ))}</code></pre>
       <div class="xray__notes" aria-live="polite">
-        {parts.map(({ id, name, note }) => <p data-part={id} hidden={id !== first}><b>{name}</b> {note}</p>)}
+        {parts.map(({ id, name, note }) => <p data-part={id} hidden={id !== firstPart}><b>{name}</b> {note}</p>)}
       </div>
     </div>
   </docs-xray>
-  <p class="docs-hero__hint">Point at or tap any part of the page to see the line of code that makes it.</p>
 </div>
 
 <script src="../scripts/xray.js"></script>
