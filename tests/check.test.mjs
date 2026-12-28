@@ -92,6 +92,8 @@ test('CSP explicitly rejects importmaps, remote script/style and unexpected acti
     ['<script type="importmap">{}</script>', /contract correction required for script type: importmap/],
     ['<script src="//example.com/script.js"></script>', /remote script/],
     ['<link rel="stylesheet" href="https://example.com/style.css">', /remote stylesheet/],
+    ['<link rel="preload" as="font" href="https://example.com/font.woff2">', /remote font/],
+    ['<link rel="preload" as="script" href="/script.js">', /contract correction required for link resource: preload/],
     ['<iframe src="/frame/"></iframe>', /contract correction required for resource/],
     ['<button onclick="alert(1)">Click</button>', /Unexpected inline handler/],
   ]) assert.throws(() => headersFor([['index.html', elementsIn(html)]]), reason);

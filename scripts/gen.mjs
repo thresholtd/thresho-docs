@@ -30,6 +30,18 @@ function elements(components) {
   }).join('\n\n');
 }
 
+export function elementIntro(copy) {
+  if (!copy) return '';
+  requireThat(Object.keys(copy).every(key => ['intro', 'image', 'alt', 'guide'].includes(key)) &&
+    typeof copy.intro === 'string' && copy.intro && Boolean(copy.image) === Boolean(copy.alt), 'Invalid element introduction');
+  const parts = [copy.intro];
+  if (copy.image) parts.push('![' + copy.alt + '](' + copy.image + ')');
+  if (copy.guide) parts.push('How-to: [' + copy.guide[0] + '](' + copy.guide[1] + ')');
+  const body = parts.join('\n\n');
+  validateMarkdown(body);
+  return body + '\n\n';
+}
+
 function diagnostics(records) {
   const families = new Map();
   for (const record of records) {
@@ -66,6 +78,8 @@ export async function generate(root, options = {}) {
   requireThat(files.has('AUTHORING.md'), 'Missing AUTHORING.md in pack');
   const authoring = splitAuthoring(prepareAuthoring(files.get('AUTHORING.md'), version, sha256(archive)));
   const copy = await readJson(join(root, 'src/copy/quickstart.json'));
+  const introductions = options.introductions ?? {};
+  requireThat(Object.keys(introductions).every(name => sdk.namespaces.has(name)), 'Element introduction for an unknown namespace');
   const changelogSource = utf8(await readFile(join(root, sdkPath, 'CHANGELOG.md')));
   const output = new Map();
   const add = (path, title, body) => output.set(docs + path, pageMarkdown(title, body, version));
@@ -73,7 +87,7 @@ export async function generate(root, options = {}) {
   add('guides/quickstart.md', copy.title, quickstart(copy, lock, files));
   for (const { title, slug, body } of authoring) add('guides/authoring/' + (slug || 'index') + '.md', title, body);
   for (const [namespace, components] of sdk.namespaces) {
-    add(elementRoute(namespace).slice(1, -1) + '.md', namespace, elements(components));
+    add(elementRoute(namespace).slice(1, -1) + '.md', namespace, elementIntro(introductions[namespace]) + elements(components));
   }
   add('reference/diagnostics.md', 'Diagnostics', diagnostics(sdk.records));
   add('reference/changelog.md', 'Changelog', changelog(changelogSource));
@@ -81,13 +95,19 @@ export async function generate(root, options = {}) {
   const sidebar = [
     { label: 'Guides', items: [
       sidebarEntry(copy.title, '/guides/quickstart/'),
+      { label: 'How-to', items: [
+        sidebarEntry('Build a product page', '/guides/how-to/build-a-product-page/'),
+        sidebarEntry('Build a shop page', '/guides/how-to/build-a-shop-page/'),
+        sidebarEntry('Change words and photos', '/guides/how-to/change-words-and-photos/'),
+        sidebarEntry('Fix a failed check', '/guides/how-to/fix-a-failed-check/'),
+      ] },
       sidebarEntry('Templates and overlays', '/guides/templates-and-overlays/'),
       sidebarEntry('Replicate an existing site with the Site SDK', '/guides/replicate-an-existing-site/'),
-      { label: 'Authoring guide', items: authoring.map(({ title, slug }) =>
+      { label: 'Authoring guide', collapsed: true, items: authoring.map(({ title, slug }) =>
         sidebarEntry(slug ? title : 'Overview', '/guides/authoring/' + (slug ? slug + '/' : ''))) },
     ] },
     { label: 'Reference', items: [
-      { label: 'Elements', items: [...sdk.namespaces.keys()].map(namespace => sidebarEntry(namespace, elementRoute(namespace))) },
+      { label: 'Elements', collapsed: true, items: [...sdk.namespaces.keys()].map(namespace => sidebarEntry(namespace, elementRoute(namespace))) },
       sidebarEntry('Diagnostics', '/reference/diagnostics/'),
       sidebarEntry('Changelog', '/reference/changelog/'),
     ] },
@@ -107,7 +127,8 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const args = process.argv.slice(2);
   requireThat(args.length === 0 || args.length === 2 && args[0] === '--pack-file' && args[1],
     'Usage: node scripts/gen.mjs [--pack-file <path>]');
-  const counts = await generate(process.cwd(), { packFile: args[1] });
+  const introductions = await readJson(join(process.cwd(), 'src/copy/elements.json'));
+  const counts = await generate(process.cwd(), { packFile: args[1], introductions });
   console.log('Generated ' + counts.pages + ' pages from ' + counts.entries + ' pack files, ' +
     counts.diagnostics + ' diagnostics and ' + counts.components + ' components in ' + counts.namespaces + ' namespaces.');
 }

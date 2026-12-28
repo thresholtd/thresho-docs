@@ -9,7 +9,7 @@ const { pages } = await contentPages(root, await loadSidebar(root));
 const example = 'COLLECTION_FIELD_OUTSIDE_LIST';
 const diagnostics = '/reference/diagnostics/';
 const missing = '/missing-docs-page/';
-const origin = 'http://127.0.0.1:4321';
+const origin = 'http://127.0.0.1:' + (process.env.E2E_PORT ?? 4321);
 
 function mobileMenu(page) {
   return page.locator('button[popovertarget="starlight__sidebar"]');

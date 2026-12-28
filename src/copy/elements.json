@@ -1,0 +1,52 @@
+{
+  "Assistant": {
+    "intro": "A chat that answers customers on the site."
+  },
+  "Careers": {
+    "intro": "List your open jobs and let people apply. The jobs come from the workspace.",
+    "image": "/images/careers-page.webp",
+    "alt": "A careers page with one sample job, its place, its hours and its pay"
+  },
+  "Cart": {
+    "intro": "Show what the customer has picked, change amounts, and go on to checkout."
+  },
+  "Catalog": {
+    "intro": "List products, and let customers search, filter and sort them. Put the parts inside Catalog.Root, which connects them.",
+    "image": "/images/shop-filters.webp",
+    "alt": "A shop page with a search field, category buttons and a product grid",
+    "guide": [
+      "Build a shop page",
+      "/guides/how-to/build-a-shop-page/"
+    ]
+  },
+  "Checkout": {
+    "intro": "The steps that complete an order: contact, delivery, payment and confirmation."
+  },
+  "Collection": {
+    "intro": "List and show entries that the store owner writes, such as articles."
+  },
+  "Content": {
+    "intro": "Show text and links that the store owner can edit.",
+    "image": "/images/home-rain-ready.webp",
+    "alt": "A home page whose headline comes from an editable field",
+    "guide": [
+      "Change words and photos",
+      "/guides/how-to/change-words-and-photos/"
+    ]
+  },
+  "Form": {
+    "intro": "Ready-made forms for contact, bookings, newsletters and reviews."
+  },
+  "Presentation": {
+    "intro": "Photos, videos, icons and menus."
+  },
+  "Product": {
+    "intro": "Show one product: its photo, name, price, choices and buy button. Use these on a product page or inside a product card.",
+    "image": "/images/product-page.webp",
+    "alt": "A product page with a photo, a price, choices, stock and a Quick Add button",
+    "guide": [
+      "Build a product page",
+      "/guides/how-to/build-a-product-page/"
+    ]
+  }
+}

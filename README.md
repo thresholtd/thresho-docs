@@ -23,7 +23,7 @@ npm run e2e
 ./node_modules/.bin/wrangler pages dev dist --port 4321 --ip 127.0.0.1
 ```
 
-Stop the manual server before running Playwright, which starts its own server on that port.
+Playwright starts its own server on port 4321. Stop the manual server first, or choose another port with `E2E_PORT=4322 npm run e2e`.
 
 ## Update the SDK pin
 

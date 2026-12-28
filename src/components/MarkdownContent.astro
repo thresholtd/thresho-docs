@@ -1,0 +1,7 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+
+const isHowTo = Astro.locals.starlightRoute.id.startsWith('guides/how-to/');
+---
+
+{isHowTo ? <div data-pagefind-weight="0.2"><Default><slot /></Default></div> : <Default><slot /></Default>}
