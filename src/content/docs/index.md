@@ -8,6 +8,6 @@ A site package is a manifest and source files that thresho compiles into a websi
 - [Replicate an existing site with the Site SDK](/guides/replicate-an-existing-site/)
 - [Authoring guide](/guides/authoring/)
 - [Templates and overlays](/guides/templates-and-overlays/)
-- [Elements](/reference/elements/cart/)
+- [Elements](/reference/elements/assistant/)
 - [Diagnostics](/reference/diagnostics/)
 - [Changelog](/reference/changelog/)
