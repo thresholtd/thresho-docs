@@ -6,7 +6,9 @@ import { assertHeaderBounds, elementsIn, headersFor, nodeText } from './html.mjs
 import { checkFileBounds, listFiles, readJson, readText, requireThat, sdkPath, site } from './io.mjs';
 import { elementRoute, readSdk } from './sdk.mjs';
 
-const docsFiles = ['index.md', 'guides/templates-and-overlays.md', 'guides/replicate-an-existing-site.md', '404.md'];
+const docsFiles = ['index.md', 'guides/templates-and-overlays.md', 'guides/replicate-an-existing-site.md', '404.md',
+  'guides/how-to/build-a-product-page.md', 'guides/how-to/build-a-shop-page.md',
+  'guides/how-to/change-words-and-photos.md', 'guides/how-to/fix-a-failed-check.md'];
 const docsRoot = 'src/content/docs';
 const diagnosticsPath = 'reference/diagnostics/index.html';
 
@@ -124,6 +126,7 @@ export async function check(root, sidebar) {
     'Security headers do not match emitted HTML');
   for (const file of docsFiles) verifyCopy(await readText(join(root, docsRoot, file)));
   verifyCopy(JSON.stringify(await readJson(join(root, 'src/copy/quickstart.json'))));
+  verifyCopy(JSON.stringify(await readJson(join(root, 'src/copy/elements.json'))));
   verifyCopy(await readText(join(root, 'astro.config.mjs')));
   verifyExtensionTable(await readText(join(root, docsRoot, 'guides/templates-and-overlays.md')),
     await readJson(join(root, sdkPath, 'schema/manifest.schema.json')));

@@ -154,3 +154,13 @@ test('plain-text copies show ordinary punctuation and keep Markdown and HTML syn
   const code = '\x60&#44;\x60\n\n\x60\x60\x60ts\n&#44;\n\x60\x60\x60\n';
   assert.equal(readableMarkdown(code), code);
 });
+
+test('hand-written examples return markup without brackets, as the compiler requires', async () => {
+  const guides = (await listFiles('src/content/docs')).filter(file => file === 'index.md' ||
+    file.startsWith('guides/how-to/') || file === 'guides/replicate-an-existing-site.md');
+  assert(guides.length >= 6);
+  for (const file of guides) {
+    const source = await readText(join('src/content/docs', file));
+    for (const [, code] of source.matchAll(/^\x60{3}tsx[^\n]*\n([^]*?)^\x60{3}/gm)) assert.doesNotMatch(code, /return \(/, file);
+  }
+});

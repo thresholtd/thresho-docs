@@ -3,15 +3,67 @@ import symbol from './symbol.svg?raw';
 
 const { data } = Astro.locals.starlightRoute.entry;
 const { tagline, actions = [] } = data.hero ?? {};
+const parts = [
+  { id: 'image', name: 'Product.GalleryImage', note: 'The photo comes from the store.', box: [1.25, 23.9, 55.4, 76.1] },
+  { id: 'name', name: 'Product.Name', note: 'The name of the product on this page.', box: [58.6, 23, 40.2, 6.8] },
+  { id: 'price', name: 'Product.Price', note: 'Always the current price.', box: [58.6, 29.8, 7.2, 4] },
+  { id: 'options', name: 'Product.Options', note: 'One button for each color and size.', box: [58.6, 35, 40.2, 26.7] },
+  { id: 'stock', name: 'Product.Availability', note: 'Changes with the chosen color and size.', box: [58.6, 62.7, 5.8, 3.2] },
+  { id: 'add', name: 'Product.QuickAdd', note: 'Adds the choice to the cart.', box: [59.8, 66.2, 12.4, 5.6] },
+  { id: 'description', name: 'Product.Description', note: 'The text the store owner wrote.', box: [58.6, 73.8, 40.2, 5.6] },
+];
+const lines = [
+  ['export default function Detail() {'],
+  ['  return <Shell>'],
+  ['    <article className="cs-detail">'],
+  ['      <Product.GalleryImage />', 'image'],
+  ['      <section className="cs-buy">'],
+  ['        <h1><Product.Name /></h1>', 'name'],
+  ['        <Product.Price />', 'price'],
+  ['        <Product.PurchaseTerms />'],
+  ['        <Product.Options />', 'options'],
+  ['        <Product.Availability />', 'stock'],
+  ['        <Product.QuickAdd />', 'add'],
+  ['        <Product.Description />', 'description'],
+  ['      </section>'],
+  ['    </article>'],
+  ['  </Shell>;'],
+  ['}'],
+];
+const first = 'price';
 ---
 
 <div class="docs-hero">
+  <div class="docs-hero__art" set:html={symbol} />
   <div class="docs-hero__copy">
     <h1 id="_top" data-page-title>{data.title}</h1>
-    {tagline && <p>{tagline}</p>}
-    <div class="docs-hero__actions">
-      {actions.map(({ text, link, variant }) => <a href={link} data-variant={variant}>{text}</a>)}
+    <div>
+      {tagline && <p>{tagline}</p>}
+      <div class="docs-hero__actions">
+        {actions.map(({ text, link, variant }) => <a href={link} data-variant={variant}>{text}</a>)}
+      </div>
     </div>
   </div>
-  <div class="docs-hero__art" set:html={symbol} />
+  <docs-xray class="xray" data-pagefind-ignore>
+    <div class="xray__page">
+      <img src="/images/product-page.webp" width="1600" height="1000" fetchpriority="high"
+        alt="A thresho product page: a waxed field jacket with its price, colors, sizes, stock and a Quick Add button" />
+      {parts.map(({ id, name, box: [x, y, w, h] }) => (
+        <button type="button" data-part={id} aria-pressed={id === first ? 'true' : 'false'} aria-label={'Show the code for ' + name}
+          style={`left:${x}%;top:${y}%;width:${w}%;height:${h}%`} />
+      ))}
+    </div>
+    <div class="xray__code">
+      <p class="xray__file">src/pages/Detail.tsx</p>
+      <pre tabindex="0" aria-label="Simplified source of the product page"><code>{lines.map(([text, part]) => (
+        <span data-part={part} class:list={['xray__line', { 'is-on': part === first }]}>{text + '\n'}</span>
+      ))}</code></pre>
+      <div class="xray__notes" aria-live="polite">
+        {parts.map(({ id, name, note }) => <p data-part={id} hidden={id !== first}><b>{name}</b> {note}</p>)}
+      </div>
+    </div>
+  </docs-xray>
+  <p class="docs-hero__hint">Point at or tap any part of the page to see the line of code that makes it.</p>
 </div>
+
+<script src="../scripts/xray.js"></script>
