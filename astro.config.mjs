@@ -11,6 +11,7 @@ export default defineConfig({
     title: 'thresho docs',
     description: 'How to write a thresho site package: guides, elements, diagnostics and changes.',
     pagefind: true,
+    routeMiddleware: ['./src/routeData.mjs'],
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/thresholtd/thresho-docs' }],
     sidebar,
   })],
