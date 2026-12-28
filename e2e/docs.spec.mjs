@@ -105,6 +105,21 @@ for (const [route, { title }] of [...pages, ['/404', { title: 'Page not found' }
   });
 }
 
+test('the home page demo changes the design and keeps the chosen code line', async ({ page }) => {
+  await page.goto('/');
+  const part = page.getByRole('button', { name: 'Show the code for Product.Name' });
+  await part.focus();
+  const line = page.locator('.xray__line.is-on');
+  await expect(line).toContainText('<Product.Name />');
+  const before = await part.boundingBox();
+  await page.getByRole('button', { name: 'Loud', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Loud', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.xray__page img[aria-hidden]')).toHaveCount(2);
+  await expect(page.locator('[data-look-image="night"]')).toHaveCSS('opacity', '1');
+  await expect(line).toContainText('<Product.Name />');
+  expect((await part.boundingBox()).height).toBeGreaterThan(before.height * 2);
+});
+
 test('Pagefind ranks every exact code first and indexes only canonical pages', async ({ page }) => {
   await page.goto('/');
   const reports = await page.evaluate(async ({ codes, routes }) => {

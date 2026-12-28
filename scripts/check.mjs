@@ -8,7 +8,7 @@ import { elementRoute, readSdk } from './sdk.mjs';
 
 const docsFiles = ['index.md', 'guides/templates-and-overlays.md', 'guides/replicate-an-existing-site.md', '404.md',
   'guides/how-to/build-a-product-page.md', 'guides/how-to/build-a-shop-page.md',
-  'guides/how-to/change-words-and-photos.md', 'guides/how-to/fix-a-failed-check.md'];
+  'guides/how-to/give-a-page-a-new-look.md', 'guides/how-to/change-words-and-photos.md', 'guides/how-to/fix-a-failed-check.md'];
 const docsRoot = 'src/content/docs';
 const diagnosticsPath = 'reference/diagnostics/index.html';
 

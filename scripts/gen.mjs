@@ -98,6 +98,7 @@ export async function generate(root, options = {}) {
       { label: 'How-to', items: [
         sidebarEntry('Build a product page', '/guides/how-to/build-a-product-page/'),
         sidebarEntry('Build a shop page', '/guides/how-to/build-a-shop-page/'),
+        sidebarEntry('Give a page a new look', '/guides/how-to/give-a-page-a-new-look/'),
         sidebarEntry('Change words and photos', '/guides/how-to/change-words-and-photos/'),
         sidebarEntry('Fix a failed check', '/guides/how-to/fix-a-failed-check/'),
       ] },
