@@ -1,0 +1,17 @@
+---
+import symbol from './symbol.svg?raw';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { tagline, actions = [] } = data.hero ?? {};
+---
+
+<div class="docs-hero">
+  <div class="docs-hero__copy">
+    <h1 id="_top" data-page-title>{data.title}</h1>
+    {tagline && <p>{tagline}</p>}
+    <div class="docs-hero__actions">
+      {actions.map(({ text, link, variant }) => <a href={link} data-variant={variant}>{text}</a>)}
+    </div>
+  </div>
+  <div class="docs-hero__art" set:html={symbol} />
+</div>

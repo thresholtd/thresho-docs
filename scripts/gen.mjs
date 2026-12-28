@@ -83,11 +83,11 @@ export async function generate(root, options = {}) {
       sidebarEntry(copy.title, '/guides/quickstart/'),
       sidebarEntry('Templates and overlays', '/guides/templates-and-overlays/'),
       sidebarEntry('Replicate an existing site with the Site SDK', '/guides/replicate-an-existing-site/'),
-      { label: 'Authoring guide', items: authoring.map(({ title, slug }) =>
+      { label: 'Authoring guide', collapsed: true, items: authoring.map(({ title, slug }) =>
         sidebarEntry(slug ? title : 'Overview', '/guides/authoring/' + (slug ? slug + '/' : ''))) },
     ] },
     { label: 'Reference', items: [
-      { label: 'Elements', items: [...sdk.namespaces.keys()].map(namespace => sidebarEntry(namespace, elementRoute(namespace))) },
+      { label: 'Elements', collapsed: true, items: [...sdk.namespaces.keys()].map(namespace => sidebarEntry(namespace, elementRoute(namespace))) },
       sidebarEntry('Diagnostics', '/reference/diagnostics/'),
       sidebarEntry('Changelog', '/reference/changelog/'),
     ] },

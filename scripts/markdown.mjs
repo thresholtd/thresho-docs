@@ -14,6 +14,38 @@ export const escapeMarkdown = text => text.replace(safeCharacters, char => '&#' 
   .replace(/\r\n?|\n/g, ' ');
 export const escapeHtml = text => text.replace(/[&<>"']/g, char => '&#' + char.charCodeAt(0) + ';');
 
+const literal = new Set([',', ';', '"', "'", '%', '?', '(', ')', '$', '.', ':', '/', '-', '_', '+']);
+const decodeCode = text => text.replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)));
+const canonicalHtml = source => marked.parse(source).replaceAll('&quot;', '&#34;')
+  .replace(/&#(\d+);/g, (entity, code) => {
+    const char = String.fromCharCode(Number(code));
+    return literal.has(char) ? char : entity;
+  }).replaceAll('&#34;', '"');
+
+function readsAsText(char, before, after) {
+  if (!literal.has(char)) return false;
+  if (char === '_') return /[A-Za-z0-9]$/.test(before) && /^[A-Za-z0-9]/.test(after);
+  if (char === '.') return !/^\s*\d+$/.test(before) && !/www$/i.test(before);
+  if (char === ')') return !/^\s*\d+$/.test(before);
+  if (char === ':') return !after.startsWith('//');
+  if (char === '-' || char === '+') return /[^\s\-+]/.test(before);
+  return true;
+}
+
+export function readableMarkdown(source) {
+  const code = /^(\x60{3,}|~{3,})[^]*?^\1|(\x60+)(?!\x60)[^]*?[^\x60]\2(?!\x60)|&#(\d+);/gm;
+  const result = source.replace(code, (match, fence, span, number, offset) => {
+    if (!number) return match;
+    const char = String.fromCharCode(Number(number));
+    const before = decodeCode(source.slice(source.lastIndexOf('\n', offset) + 1, offset));
+    const end = source.indexOf('\n', offset);
+    const after = decodeCode(source.slice(offset + match.length, end < 0 ? undefined : end));
+    return readsAsText(char, before, after) ? char : match;
+  });
+  requireThat(canonicalHtml(result) === canonicalHtml(source), 'Readable Markdown changes the rendered text');
+  return result;
+}
+
 export function prepareAuthoring(bytes, version, archiveDigest) {
   const source = utf8(bytes);
   if (version !== patchVersion) return source;

@@ -47,7 +47,9 @@ export function headersFor(documents, files) {
       if (tagName === 'link') {
         const relations = attrs.rel ?? [];
         for (const relation of relations) {
-          if (['stylesheet', 'icon', 'manifest', 'modulepreload'].includes(relation)) {
+          if (relation === 'preload' && attrs.as === 'font') {
+            assertLocalResource(attrs.href, page, 'font', files);
+          } else if (['stylesheet', 'icon', 'manifest', 'modulepreload'].includes(relation)) {
             assertLocalResource(attrs.href, page, relation, files);
           } else {
             requireThat(!['preload', 'prefetch', 'preconnect', 'dns-prefetch', 'prerender'].includes(relation),
@@ -79,6 +81,10 @@ export function headersFor(documents, files) {
     '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
     '  X-Frame-Options: DENY',
     '  Strict-Transport-Security: max-age=31536000',
+    '/_astro/*',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '/fonts/*',
+    '  Cache-Control: public, max-age=31536000, immutable',
     '/*.md',
     '  Content-Type: text/markdown; charset=utf-8',
     '/llms.txt',

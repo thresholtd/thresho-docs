@@ -1,0 +1,11 @@
+---
+import logo from './logo.svg?raw';
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="docs-brand">
+  <span class="docs-brand__logo" set:html={logo} />
+  <span class="docs-brand__label" aria-hidden="true">Docs</span>
+  <span class="sr-only" translate="no">{siteTitle}</span>
+</a>

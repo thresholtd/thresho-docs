@@ -6,7 +6,7 @@ import { marked } from 'marked';
 import { generate } from '../scripts/gen.mjs';
 import { listFiles, readText } from '../scripts/io.mjs';
 import { markdownCopy } from '../scripts/finish.mjs';
-import { changelog, prepareAuthoring, splitAuthoring, validateMarkdown } from '../scripts/markdown.mjs';
+import { changelog, escapeMarkdown, prepareAuthoring, readableMarkdown, splitAuthoring, validateMarkdown } from '../scripts/markdown.mjs';
 import { readDiagnostics, readVocabulary } from '../scripts/sdk.mjs';
 import { diagnosticBytes, record, workspace } from './fixture.mjs';
 
@@ -140,4 +140,17 @@ test('the pinned unquoted route adjustment refuses altered archives, zero matche
   assert.throws(() => prepareAuthoring(Buffer.from(text + '\n' + text), '2.13.0', digest), /Expected one/);
   assert.throws(() => prepareAuthoring(Buffer.from(text + ' <aside>'), '2.13.0', digest), /input differs/);
   assert.throws(() => splitAuthoring(prepareAuthoring(Buffer.from('# Guide\n\n<aside>'), '3.2.1', digest)), /Raw HTML/);
+});
+
+test('plain-text copies show ordinary punctuation and keep Markdown and HTML syntax escaped', () => {
+  const plain = 'Use "full_time", then add /:slug; the ratio is 4.5:1.';
+  assert.equal(readableMarkdown(escapeMarkdown(plain)), plain);
+  const hostile = '<script>alert(1)</script> ![x](https://example.com) https://example.com www.example.com a@example.com _x_ *y* | \x60z\x60';
+  const readable = readableMarkdown(escapeMarkdown(hostile));
+  assert(!/<(?:script|img|a|em|strong|code)\b/.test(marked.parse(readable)));
+  for (const start of ['1. item', '1) item', '- item', '+ item', '# title', '--- x']) {
+    assert.match(marked.parse(readableMarkdown(escapeMarkdown(start))), /^<p>/, start);
+  }
+  const code = '\x60&#44;\x60\n\n\x60\x60\x60ts\n&#44;\n\x60\x60\x60\n';
+  assert.equal(readableMarkdown(code), code);
 });

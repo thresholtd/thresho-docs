@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { marked } from 'marked';
 import { checkFileBounds, finalLf, listFiles, readText, requireThat, site } from './io.mjs';
 import { elementsIn, headersFor } from './html.mjs';
-import { escapeMarkdown, readPageMarkdown, rewriteLinks } from './markdown.mjs';
+import { escapeMarkdown, readableMarkdown, readPageMarkdown, rewriteLinks } from './markdown.mjs';
 
 export const siteDescription = 'How to write a thresho site package: guides, elements, diagnostics and changes.';
 const docs = 'src/content/docs/';
@@ -41,14 +41,14 @@ export function llmsIndex(pages, sections) {
       const route = '/' + slug + '/';
       return '- [' + escapeMarkdown(pages.get(route).title) + '](' + new URL(copyPath(route), site) + ')';
     }).join('\n')).join('\n\n');
-  return finalLf('# thresho docs\n\n> ' + siteDescription + '\n\n' + sectionsText);
+  return readableMarkdown(finalLf('# thresho docs\n\n> ' + siteDescription + '\n\n' + sectionsText));
 }
 
 export function markdownCopy({ title, body }, route) {
   const canonical = new URL(route, site);
   const content = rewriteLinks(body, marked.lexer(body), (_, href) =>
     /^[a-z][a-z0-9+.-]*:/i.test(href) ? undefined : new URL(href, canonical).href);
-  return finalLf('# ' + escapeMarkdown(title) + '\n\n' + content);
+  return readableMarkdown(finalLf('# ' + escapeMarkdown(title) + '\n\n' + content));
 }
 
 export async function loadSidebar(root) {
